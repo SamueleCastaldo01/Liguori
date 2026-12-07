@@ -1,3 +1,4 @@
+import CompanyDocumentHeader from '../components/CompanyDocumentHeader';
 import PrintFormatControl from '../components/PrintFormatControl';
 import usePrintFormat from '../hooks/usePrintFormat';
 import { documentPrintStyle } from '../utils/printLayout';
@@ -122,17 +123,7 @@ function StampaMassiva({ TodayData }) {
     <div key={todoAdd.id} className="bulk-order-document" style={{minHeight: flagStampa ? undefined : (todoAdd.altezza || "1123px"), paddingTop: "20px"}}>
       <>
       <div className='row rigaNota' >
-        <div className='col colNotaSini' style={{textAlign:"left", padding:"0px", paddingLeft:"0px"}}>
-        <h6 style={{fontSize:"9px"}}>MITTENTE: Ditta, Domicilio o Residenza, Codice Fiscale, Partita IVA</h6>
-        <h5 style={{marginBottom:"0px", marginTop:"10px"}}>LIGUORI  <span style={{fontSize:"0.6em", marginRight:"10px"}} >s.r.l </span> <span style={{fontSize:"0.6em"}} > u.p.</span> </h5>
-        <h5 className='sinistraNota'>Sede legale e deposito merci:</h5>
-        <h5 className='sinistraNota'>Via F. Caracciolo 18</h5>
-        <h5 className='sinistraNota'>80023 Caivano (NA)</h5>
-        <h5 className='sinistraNota'>Cod.Fisc. e Partita IVA n.08319431212</h5>
-        <h6 className='sinistraNota6'>R.I. 08319431212</h6>
-        <h6 className='sinistraNota6'>R.E.A. NA 948532</h6>
-        <h6 className='sinistraNota6' style={{marginBottom:"5px"}}>Cap.Soc. €10.000,00 I.V.</h6>
-        </div>
+        <CompanyDocumentHeader />
 
         <div className='col'  style={{textAlign:"left", padding:"0px", marginLeft:"5px"}}>
         <h3  style={{marginBottom:"-5px", fontSize:"22.5px"}}><b>DOCUMENTO DI TRASPORTO</b></h3>
@@ -165,7 +156,7 @@ function StampaMassiva({ TodayData }) {
   <div className='row print-items-heading' style={{textAlign:"center", background:"#212529", color:"#f6f6f6"}}>
     <div className='col-1' style={{padding:"0px"}}>Qt</div>
     <div className='col-6' style={{padding:"0px"}}>Prodotto</div>
-    {!flagStampa && <div className='col-2' style={{padding:"0px"}}>Prezzo Uni</div>}
+    {!flagStampa && <div className='col-2 d-print-none' style={{padding:"0px"}}>Prezzo Uni</div>}
     <div className='col-2' style={{padding:"0px"}}>Prezzo Totale</div>
   </div>
 

@@ -16,7 +16,7 @@ export default function BulkOrderItems({ order, showUnitPrices }) {
           {item.flagEt && ' +ET.'}
           {item.simbolo && ![' ', '1'].includes(item.simbolo) && <span style={{ color: 'red' }}> {item.simbolo}</span>}
         </div>
-        {showUnitPrices && <div className="col-2" style={{ borderLeft: '2px solid', padding: '8px 0' }}>
+        {showUnitPrices && <div className="col-2 d-print-none" style={{ borderLeft: '2px solid', padding: '8px 0' }}>
           {['-', 'In Omaggio', 'G. P.'].includes(item.simbolo2) ? item.simbolo2 : `€ ${formatOrderAmount(item.prezzoUniProd)}`}
         </div>}
         <div className="col-2" style={{ borderLeft: '2px solid', padding: '8px 0' }}>€ {formatOrderAmount(item.prezzoTotProd)}</div>

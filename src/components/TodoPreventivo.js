@@ -361,7 +361,7 @@ export default function TodoPreventivo({ todo, handleDelete, handleEdit, display
     )}
     </div>
 {/************************Prezzo Uni***************************************************************************** */}
-<div className="col-2" style={{ borderLeft:"solid",  borderWidth: "2px", padding: "0px" }}>
+<div className="col-2 d-print-none" style={{ borderLeft:"solid",  borderWidth: "2px", padding: "0px" }}>
 
     {sup ===true && Completa == 0 && (todo.simbolo2 != "-" && todo.simbolo2 != "In Omaggio" && todo.simbolo2 != "G. P." )  && ( 
       <span style={{ padding: "0px", marginLeft:"5px" }}>€&nbsp;

@@ -11,7 +11,7 @@ jest.mock('react-to-print', () => ({ useReactToPrint: jest.fn() }));
 
 const orders = [
   { id: 'a', nomeC: 'Cliente A', data: '27-10-2026', cont: 10, completa: '0', prodotti: [
-    { id: 'p1', prodottoC: 'Asciugamani', qtProdotto: 1, prezzoTotProd: 12 },
+    { id: 'p1', prodottoC: 'Asciugamani', qtProdotto: 2, prezzoUniProd: 6, prezzoTotProd: 12 },
   ] },
   { id: 'b', nomeC: 'Cliente B', data: '26-10-2026', cont: 11, completa: '1', prodotti: [
     { id: 'p2', prodottoC: 'Shampoo', qtProdotto: 2, prezzoTotProd: 20 },
@@ -65,14 +65,20 @@ test.each([
 test('waits for the print layout to be committed before cloning, then restores the preview', async () => {
   showPage();
   const options = useReactToPrint.mock.calls[0][0];
+  expect(screen.getByText('€ 6,00')).toBeInTheDocument();
   let ready;
   act(() => { ready = options.onBeforeGetContent(); });
   await ready;
   expect(options.content()).toHaveStyle({ height: 'auto' });
   expect(screen.queryByText('Prezzo Uni')).not.toBeInTheDocument();
+  expect(screen.queryByText('€ 6,00')).not.toBeInTheDocument();
+  expect(screen.getByText('€ 12,00')).toBeInTheDocument();
+  expect(screen.getAllByText('Via Madonnelle, 1')).toHaveLength(2);
+  expect(screen.getAllByText('80020 Crispano (NA)')).toHaveLength(2);
   expect(screen.getByRole('button', { name: 'Stampa' })).toBeDisabled();
   act(() => options.onAfterPrint());
   expect(options.content()).toHaveStyle({ height: '90vh' });
+  expect(screen.getByText('€ 6,00')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Stampa' })).toBeEnabled();
   expect(options.pageStyle).toContain('break-after: page');
 });
